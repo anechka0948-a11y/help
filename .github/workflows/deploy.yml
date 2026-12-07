@@ -50,7 +50,7 @@ jobs:
           stage="$site/.deploy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           ssh "${options[@]}" "$host" "mkdir -m 700 -- '$stage'"
           printf 'put -r build %s\n' "$stage" > "$work/upload"
-          sftp -b "$work/upload" "${options[@]}" -o BatchMode=no "$host"
+          sftp -o BatchMode=no -b "$work/upload" "${options[@]}" "$host"
 
           ssh "${options[@]}" "$host" bash -s -- "$stage" <<'REMOTE'
           set -euo pipefail
