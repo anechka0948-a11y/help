@@ -1,0 +1,7 @@
+/build/
+/.openai/
+/.timeweb-publish-status
+/node_modules/
+__pycache__/
+.env
+.env.*

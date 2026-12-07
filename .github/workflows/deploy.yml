@@ -1,0 +1,75 @@
+name: Deploy to Timeweb
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: timeweb-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm run build
+      - name: Back up and publish over SFTP
+        shell: bash
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          TIMEWEB_FINGERPRINT: SHA256:YotosuapmG0+GZmLN5XuE3NQmoFd0dICWphoJJqMGUs
+        run: |
+          set -euo pipefail
+          : "${FTP_SERVER:?Missing FTP_SERVER}"
+          : "${FTP_USERNAME:?Missing FTP_USERNAME}"
+          : "${FTP_PASSWORD:?Missing FTP_PASSWORD}"
+          work=$(mktemp -d)
+          ssh-keyscan -T 10 -t ed25519 "$FTP_SERVER" > "$work/known_hosts"
+          fingerprint=$(ssh-keygen -lf "$work/known_hosts" | awk 'NR == 1 {print $2}')
+          test "$fingerprint" = "$TIMEWEB_FINGERPRINT"
+
+          printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$FTP_PASSWORD"' > "$work/askpass"
+          chmod 700 "$work/askpass"
+          export SSH_ASKPASS="$work/askpass" SSH_ASKPASS_REQUIRE=force
+          options=(-o "UserKnownHostsFile=$work/known_hosts" -o StrictHostKeyChecking=yes
+                   -o PreferredAuthentications=password -o PubkeyAuthentication=no
+                   -o NumberOfPasswordPrompts=1 -o ConnectTimeout=15)
+          host="$FTP_USERNAME@$FTP_SERVER"
+          site=Engineer.help
+          stage="$site/.deploy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          ssh "${options[@]}" "$host" "mkdir -m 700 -- '$stage'"
+          printf 'put -r build %s\n' "$stage" > "$work/upload"
+          sftp -b "$work/upload" "${options[@]}" -o BatchMode=no "$host"
+
+          ssh "${options[@]}" "$host" bash -s -- "$stage" <<'REMOTE'
+          set -euo pipefail
+          stage=$1
+          target=Engineer.help/public_html
+          test -d "$target"
+          test -s "$stage/build/index.html"
+          backup=$(mktemp -d Engineer.help/public_html_backup.XXXXXXXX)
+          cp -a -- "$target/." "$backup/"
+          for file in "$stage"/build/*; do
+            if [ "${file##*/}" != index.html ]; then
+              cp -a -- "$file" "$target/"
+            fi
+          done
+          cp -- "$stage/build/index.html" "$target/index.html"
+          rm -r -- "$stage"
+          printf 'Backup: %s\n' "$backup"
+          REMOTE
+
+          curl --fail --silent --show-error --retry 3 --max-time 15 \
+            https://ck292673.tw1.ru/ -o "$work/published.html"
+          cmp build/index.html "$work/published.html"
