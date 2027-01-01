@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+private/
+.timeweb-known-hosts
+.env
+.env.*
+!.env.example
+engineering-server/.python-packages/
+engineering-server/__pycache__/
+engineering-server/data/
+*.log
+__pycache__/
+*.py[cod]

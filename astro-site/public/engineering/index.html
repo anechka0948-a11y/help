@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Помощник инженера — строительные расчёты, документы и нормативы</title>
+<link rel="stylesheet" href="/fonts/manrope.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/favicon.svg?v=globe">
+<script src="app.js" defer></script>
+<script src="tools.js" defer></script>
+<script src="networks.js" defer></script>
+
+<script src="feedback.js" defer></script>
+</head>
+<body>
+<div id="site-background" aria-hidden="true">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+  <defs>
+    <pattern id="blueprint-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="currentColor" stroke-width=".6" opacity=".22"/></pattern>
+    <pattern id="blueprint-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><path d="M0 0V9" stroke="currentColor" stroke-width=".6" opacity=".5"/></pattern>
+    <pattern id="blueprint-small-sketches" width="360" height="280" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
+      <g fill="none" stroke="currentColor" stroke-width=".7" stroke-linejoin="round">
+        <path d="M18 45 45 31l34 13-27 16zM18 45v26l34 15 27-16V44M52 60v26m-7-55v26L18 71" />
+        <g transform="translate(200 24) rotate(12)">
+          <path d="M0 0h105v53H0zM5 5h95v43H5zM35 5v15m0 14v14m35-43v43M5 20h30m35 14h30M0 61h105m-105-4v8m105-8v8"/>
+        </g>
+        <g transform="translate(121 128) rotate(-17)">
+          <path d="M34 0 0 63l48 17 42-19ZM34 0l14 80"/>
+          <path d="m34 0 8 49L0 63m42-14 48 12" stroke-dasharray="4 4"/>
+        </g>
+        <g transform="translate(258 129) rotate(16)">
+          <path d="M0 15h86v9H0zm8 12h70M15 24v29m8-29v29m40-29v29m8-29v29M8 53h21m27 0h22"/>
+          <path d="M0 61q22-10 43 0t43 0" stroke-dasharray="4 4"/>
+        </g>
+        <g transform="translate(27 197) rotate(10)">
+          <ellipse cx="22" cy="12" rx="21" ry="11"/>
+          <path d="M1 12v34a21 11 0 0 0 42 0V12"/><path d="M1 46a21 11 0 0 1 42 0" stroke-dasharray="4 4"/>
+        </g>
+        <g transform="translate(221 222) rotate(-13)">
+          <path d="M0 0h24l21 32h47l21-32h25M24 0v-9m89 9v-9M24-6h89m-62 38v-11h35v11"/>
+        </g>
+      </g>
+    </pattern>
+    <pattern id="blueprint-formulas" width="510" height="340" patternUnits="userSpaceOnUse" patternTransform="rotate(-5)">
+      <g fill="currentColor" font-family="monospace" font-size="9">
+        <text x="12" y="115" transform="rotate(-8 12 115)">V = a · b · h</text>
+        <text x="112" y="35" transform="rotate(13 112 35)">S = πr²</text>
+        <text x="323" y="53" transform="rotate(-9 323 53)">V = πr²h</text>
+        <text x="403" y="104" transform="rotate(7 403 104)">S = (a + b)h/2</text>
+        <text x="79" y="227" transform="rotate(10 79 227)">V = Sₒh/3</text>
+        <text x="193" y="112" transform="rotate(-15 193 112)">V = 4πr³/3</text>
+        <text x="328" y="217" transform="rotate(11 328 217)">m = ρV</text>
+        <text x="404" y="166" transform="rotate(-7 404 166)">i = ΔH/L</text>
+        <text x="159" y="280" transform="rotate(-8 159 280)">V = L(S₁ + S₂)/2</text>
+        <text x="26" y="311" transform="rotate(7 26 311)">d² = a² + b²</text>
+        <text x="347" y="302" transform="rotate(-10 347 302)">V = πh(R² − r²)</text>
+        <text x="431" y="259" transform="rotate(12 431 259)">Q = Av</text>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1440" height="900" fill="url(#blueprint-grid)"/>
+  <rect width="1440" height="900" fill="url(#blueprint-small-sketches)" opacity=".68"/>
+  <rect width="1440" height="900" fill="url(#blueprint-formulas)" opacity=".52"/>
+  <!-- Формулы в свободных полях фона -->
+  <g fill="currentColor" font-family="monospace" font-size="9" opacity=".82">
+    <text x="16" y="357" transform="rotate(-13 16 357)">S = 4πr²</text>
+    <text x="23" y="383" transform="rotate(10 23 383)">V = 4πr³/3</text>
+    <text x="13" y="408" transform="rotate(-7 13 408)">V = πr²h</text>
+    <text x="26" y="433" transform="rotate(15 26 433)">S = a · b</text>
+    <text x="1212" y="319" transform="rotate(-10 1212 319)">S = 2πr(r + h)</text>
+    <text x="1324" y="337" transform="rotate(12 1324 337)">V = 4πr³/3</text>
+    <text x="1168" y="371" transform="rotate(-12 1168 371)">V = a · b · h</text>
+    <text x="1272" y="362" transform="rotate(8 1272 362)">S = 4πr²</text>
+    <text x="1367" y="380" transform="rotate(-14 1367 380)">S = πr²</text>
+    <text x="1217" y="402" transform="rotate(13 1217 402)">S = 2πrh</text>
+    <text x="1320" y="412" transform="rotate(-9 1320 412)">V = πr²h</text>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width=".75" stroke-linejoin="round">
+    <!-- Каркасные объёмные фигуры -->
+    <g transform="translate(45 130) rotate(-17) scale(1.25)">
+      <path d="M0 117 83 63l109 37-80 59Z M0 117V37l112 39v83m0-83 80-56v80M0 37l83-36 109 19"/>
+      <path d="M83 1v62" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(375 42) rotate(19) scale(1.08)">
+      <path d="M92 0 0 133l127 41 78-49Z M92 0l35 174"/>
+      <path d="m92 0 11 101L0 133m103-32 102 24" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(610 421) rotate(-24) scale(1.1)">
+      <ellipse cx="70" cy="31" rx="68" ry="25"/><path d="M2 31v117a68 25 0 0 0 136 0V31"/>
+      <path d="M2 148a68 25 0 0 1 136 0M70 0v180" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(1004 40) rotate(14) scale(1.26)">
+      <path d="m35 37 74-31 93 29-72 34ZM35 37 0 141l128 44 106-54-32-96m-72 34-2 116"/>
+      <path d="m109 6-7 108L0 141m102-27 132 17" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(1213 433) rotate(-18) scale(1.04)">
+      <ellipse cx="86" cy="43" rx="83" ry="35"/><ellipse cx="86" cy="43" rx="50" ry="21"/>
+      <path d="M3 43v84a83 35 0 0 0 166 0V43m-33 0v21M36 43v21"/>
+      <path d="M3 127a83 35 0 0 1 166 0" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(24 419) rotate(-17) scale(.86)">
+      <path d="M75 5 5 132a73 23 0 0 0 146 0Z"/>
+      <path d="M5 132a73 23 0 0 1 146 0M75 5v147" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(658 118) rotate(23) scale(.78)">
+      <circle cx="75" cy="75" r="73"/>
+      <ellipse cx="75" cy="75" rx="73" ry="25"/>
+      <ellipse cx="75" cy="75" rx="25" ry="73"/>
+      <path d="M75-8v166M-8 75h166" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(952 437) rotate(17) scale(.87)">
+      <path d="M5 105 53 5l64 124ZM5 105l91-25 112 24-91 25M53 5l91-25 64 124"/>
+      <path d="M96 80l48-100" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(469 602) rotate(26) scale(.82)">
+      <path d="m86 3 80 74-82 89L5 77ZM5 77l82 22 79-22M86 3l1 96-3 67"/>
+      <path d="m86 3-2 57L5 77m79-17 82 17M84 60v106" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(1220 215) rotate(-16) scale(.77)">
+      <ellipse cx="86" cy="67" rx="82" ry="51"/>
+      <ellipse cx="86" cy="62" rx="44" ry="20"/>
+      <path d="M4 67c10 23 40 37 82 37s72-14 82-37M44 69c13-13 70-13 84 0" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(1088 389) rotate(23) scale(.8)">
+      <path d="M5 38 55 18l70 24v68l-53 28-67-28zM5 38l67 24 53-20M72 62v76"/>
+      <path d="M55 18v69L5 110m50-23 70 23" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(1240 592) rotate(-21) scale(.85)">
+      <ellipse cx="70" cy="24" rx="36" ry="15"/>
+      <path d="M34 24 2 118a68 23 0 0 0 136 0l-32-94"/>
+      <path d="M2 118a68 23 0 0 1 136 0M70 1v148" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(1073 731) rotate(16) scale(.89)">
+      <path d="M0 54 28 17l48-7 38 23 8 46-28 37-48 7L8 100Z M28 17l28 22 48-7m-48 7L28 76l18 47m-18-47L0 54m94 62-18-47 38-36M76 69l-20-30m20 30 46 10M28 76l48-7"/>
+    </g>
+    <!-- Мелкие эскизы между крупными чертежами -->
+    <g transform="translate(238 52) rotate(12) scale(.48)">
+      <path d="M0 25 48 0l52 24-48 26ZM0 25v45l52 25 48-25V24M52 50v45"/>
+    </g>
+    <g transform="translate(777 72) rotate(-17) scale(.47)">
+      <ellipse cx="46" cy="18" rx="45" ry="17"/>
+      <path d="M1 18v65a45 17 0 0 0 90 0V18"/>
+      <path d="M1 83a45 17 0 0 1 90 0" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(1142 317) rotate(14) scale(.50)">
+      <path d="M43 0 0 82l52 22 49-24ZM43 0l9 104"/>
+      <path d="M43 0l7 62L0 82m50-20 51 18" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(567 516) rotate(-13) scale(.44)">
+      <circle cx="45" cy="45" r="44"/><ellipse cx="45" cy="45" rx="44" ry="16"/>
+      <ellipse cx="45" cy="45" rx="16" ry="44"/>
+    </g>
+    <g transform="translate(262 532) rotate(21) scale(.43)">
+      <path d="M0 52 33 0l35 56ZM0 52l52 28 68 4-52-28M33 0l52 28 35 56"/>
+    </g>
+    <g transform="translate(1323 780) rotate(-12) scale(.47)">
+      <ellipse cx="53" cy="36" rx="52" ry="35"/><ellipse cx="53" cy="33" rx="27" ry="14"/>
+    </g>
+    <g transform="translate(577 790) rotate(19) scale(.46)">
+      <path d="M45 0 0 48l45 55 48-55ZM45 0v103M0 48l45 19 48-19"/>
+    </g>
+    <!-- Эскизы в полях и между чертежами -->
+    <g transform="translate(22 75) rotate(-17) scale(.64)">
+      <path d="M5 32 51 9l62 21-45 24zM5 32v55l63 23 45-24V30M68 54v56"/>
+      <path d="M51 9v55L5 87m46-23 62 22" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(18 248) rotate(16) scale(.72)">
+      <ellipse cx="46" cy="21" rx="39" ry="15"/>
+      <path d="M7 21v75a39 15 0 0 0 78 0V21"/>
+      <path d="M7 96a39 15 0 0 1 78 0M46 1v115" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(12 536) rotate(-12) scale(.58)">
+      <path d="M48 0 3 98l52 24 48-24ZM48 0l7 122"/>
+      <path d="m48 0 1 76L3 98m46-22 54 22" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(32 786) rotate(18) scale(.7)">
+      <ellipse cx="51" cy="34" rx="49" ry="30"/><ellipse cx="51" cy="31" rx="25" ry="12"/>
+    </g>
+    <g transform="translate(1034 524) rotate(-13) scale(.86)">
+      <path d="M0 128h218M17 128V40l56-31 60 31v88m0-69h67v69M17 40h116M33 59h28v26H33zM89 59h28v26H89zM58 128V97h32v31m59-49h32v28h-32zM5 139h200M17 134v11m116-11v11m67-11v11"/>
+    </g>
+    <g transform="translate(1351 146) rotate(14) scale(.68)">
+      <path d="M46 0 1 62l47 49 48-48ZM46 0l2 111M1 62l47 17 48-16"/>
+      <path d="m46 0 2 44L1 62m47-18 48 19" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(1368 309) rotate(-19) scale(.58)">
+      <ellipse cx="50" cy="24" rx="42" ry="17"/><path d="M8 24 49 112l43-88M50 24l-1 88" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(636 244) rotate(14) scale(.72)">
+      <path d="M0 28 62 3l91 32-61 27ZM0 28v49l92 34 61-28V35M92 62v49m-80-21 75 28m13 1 58-26"/>
+      <path d="M62 3v49L0 77m62-25 91 31" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(794 188) rotate(-22) scale(.48)">
+      <circle cx="45" cy="45" r="44"/><ellipse cx="45" cy="45" rx="44" ry="16"/>
+      <ellipse cx="45" cy="45" rx="16" ry="44"/>
+    </g>
+    <!-- План и фасад -->
+    <g transform="translate(124 241) rotate(12) scale(1.08)">
+      <path d="M0 0h493v195H0zM10 10h473v175H10zM155 10v70m0 32v73m165-175v70m0 32v73M10 80h145m0 32h165m0-32h163M55 11v69m370 32v73"/>
+      <path d="M155 80h32a32 32 0 0 1-32 32m165 0h32a32 32 0 0 0-32-32"/>
+      <path d="M0-12v-22m155 22v-22m165 22v-22m173 22v-22M0-24h493m10 24h24m-24 195h24m-12-195v195"/>
+    </g>
+    <g transform="translate(734 289) rotate(-11)">
+      <path d="M0 195h575M26 195V25h522v170M10 25h555V8H10zM26 81h522M26 137h522M240 195v-44h73v44"/>
+      <g id="blueprint-windows"><path d="M52 39h55v29H52zM139 39h55v29h-55zM226 39h55v29h-55zM313 39h55v29h-55zM400 39h55v29h-55zM474 39h55v29h-55z"/></g>
+      <use href="#blueprint-windows" y="56"/><path d="M52 151h55v29H52zM139 151h55v29h-55zM370 151h55v29h-55zM474 151h55v29h-55z"/>
+    </g>
+    <!-- Разрез котлована -->
+    <g transform="translate(37 611) rotate(-10) scale(1.05)">
+      <path d="M0 25h85l96 155h213l96-155h86v202H0z" fill="url(#blueprint-hatch)"/>
+      <path d="M215 180v-42h146v42z" fill="url(#blueprint-hatch)"/>
+      <path d="M85 25h405M181 180h213" stroke-dasharray="8 5"/>
+      <path d="M85 12v-22m405 22v-22M85 0h405m16 25h38m-137 155h137m-10-155v155"/>
+    </g>
+    <!-- Продольный вид моста -->
+    <g transform="translate(657 567) rotate(13) scale(1.07)">
+      <path d="M0 56h622v18H0zM0 47h622M0 85h622M12 47V30m52 17V30m52 17V30m52 17V30m52 17V30m52 17V30m52 17V30m52 17V30m52 17V30m52 17V30m52 17V30m52 17V30"/>
+      <path d="M35 85v54H3m584-54v54h35M178 85h70v15h-70zm16 15v100h38V100m142-15h70v15h-70zm16 15v100h38V100m-250 100h70v17h-70zm196 0h70v17h-70z"/>
+      <path d="M1 151q74-44 133 20t166 25 178-14 145-38M0 211q50-10 110 0t110 0 110 0 110 0 110 0 72 0" stroke-dasharray="7 5"/>
+    </g>
+  </g>
+</svg>
+</div>
+<header>
+<a class="brand" href="/engineering/" data-open-panel="home" aria-label="Помощник инженера — главная"><img src="/favicon.svg?v=globe" width="38" height="38" alt="">Помощник инженера</a>
+<button type="button" id="theme-toggle" class="theme-toggle" role="switch" aria-label="Тёмная тема" aria-checked="false">
+<span aria-hidden="true" title="Светлая тема">☀</span>
+<span aria-hidden="true" title="Тёмная тема">☾</span>
+</button>
+<button type="button" class="menu-toggle" id="menu-toggle" aria-controls="tool-nav">Разделы</button>
+<nav class="tool-nav" id="tool-nav" aria-label="Разделы">
+<a class="chat-nav-link" href="/">Главная многостраничной версии</a><a class="chat-nav-link" href="/normative-chat/">Нормативный чат</a>
+<button type="button" class="nav" data-panel="calculations">Расчёт объёмов</button>
+<button type="button" class="nav" data-panel="image-volume">Расчёт объёма по схеме</button>
+<button type="button" class="nav" data-panel="earthwork-grid">Расчёт земляного баланса</button>
+<button type="button" class="nav" data-panel="networks">Инженерные сети</button>
+<button type="button" class="nav" data-panel="bridge-volumes">Мосты</button>
+<button type="button" class="nav" data-panel="ppr">Создать ППР</button>
+<button type="button" class="nav" data-panel="drawing">Начертить схему</button>
+<button type="button" class="nav" data-panel="text-table">Преобразование текста в Excel</button>
+<button type="button" class="nav" data-panel="comparison">Сравнение ведомостей</button>
+<button type="button" class="nav" data-panel="project">Поиск по проекту</button>
+<button type="button" class="nav" data-panel="workspace-guide">Как начать</button>
+<button type="button" class="nav" data-panel="feedback">Обратная связь</button>
+</nav>
+</header>
+<main>
+<section id="home">
+<div class="site-hero">
+<div class="hero-copy">
+<h1>Помощник инженера</h1>
+<p>Рабочие инструменты проектировщиков и инженеров ПТО. Введите данные и получите расчёт с формулами, подготовьте схему или ведомость Excel.</p>
+<div class="actions hero-actions">
+<a class="hero-action" href="#calculations" data-open-panel="calculations">Рассчитать</a>
+<a href="#ppr" data-open-panel="ppr">Написать ППР</a>
+<a href="/normative-chat/">Спросить по нормативам</a>
+</div>
+</div>
+<img class="hero-media" src="engineering-site.webp" width="1440" height="960" alt="Современное здание на светлой строительной площадке" fetchpriority="high">
+</div>
+<section class="card project-scenario" aria-labelledby="scenario-title">
+<div class="scenario-controls">
+<h2 id="scenario-title">Что изменится, если углубить котлован?</h2>
+<p class="muted">Учебный пример. Котлован 10 × 6 м, фундамент занимает 32 м³. Сравните результат с исходной глубиной 3 м.</p>
+<label for="scenario-depth">Глубина котлована</label>
+<div class="scenario-slider">
+<input type="range" id="scenario-depth" min="1.5" max="5" step="0.1" value="3">
+<output id="scenario-depth-value" for="scenario-depth">3 м</output>
+</div>
+<div class="scenario-scale"><span>1,5 м</span><span>5 м</span></div>
+<button type="button" id="scenario-reset">Вернуть 3 м</button>
+</div>
+<figure class="scenario-figure">
+<canvas id="scenario-diagram" width="600" height="270" role="img" aria-label="Разрез учебного котлована"></canvas>
+<figcaption class="muted">Пунктир — исходная отметка дна.</figcaption>
+</figure>
+<dl class="scenario-results">
+<div><dt>Грунт к разработке</dt><dd id="scenario-excavation"></dd><dd id="scenario-excavation-delta"></dd></div>
+<div><dt>Обратная засыпка</dt><dd id="scenario-backfill"></dd><dd id="scenario-backfill-delta"></dd></div>
+<div><dt>Площадь стенок</dt><dd id="scenario-walls"></dd><dd id="scenario-walls-delta"></dd></div>
+</dl>
+<a href="#excavation" data-open-panel="calculations">Рассчитать свой котлован</a>
+</section>
+<section class="card home-figure" aria-labelledby="home-figure-title">
+<div>
+<h2 id="home-figure-title">Объёмные фигуры</h2>
+<label for="home-figure-shape">Выберите фигуру для просмотра схемы</label>
+<select id="home-figure-shape"></select>
+<div class="actions"><a id="home-figure-link" href="#calculator" data-open-panel="calculations">Рассчитать объём фигуры</a></div>
+</div>
+<div>
+<canvas id="home-figure-preview" class="result-diagram" width="520" height="290" role="img" aria-describedby="home-figure-measurements"></canvas>
+<dl id="home-figure-measurements" class="figure-measurements diagram-legend" aria-label="Размеры примера"></dl>
+</div>
+</section>
+</section>
+<div id="calculations" hidden>
+<div class="intro calculations-header">
+<h1>Калькулятор</h1>
+<p>Выберите нужный расчёт. Все инструменты собраны в одном разделе.</p>
+<nav class="calculation-links" aria-label="Калькуляторы" data-calculator-nav>
+<a href="#calculator">Объём</a>
+<a href="#area">Площадь</a>
+<a href="#excavation">Разработка грунта</a>
+<a href="#backfill">Обратная засыпка котлована</a>
+<a href="#foundation">Фундаменты</a>
+<a href="#rebar">Арматура</a>
+<a href="#brick">Кладка</a>
+<a href="#calculation-report">Ведомость Excel</a>
+</nav>
+<div id="calculation-report" class="actions"><button type="button" id="calculations-preview" class="primary">Подготовить ведомость Excel</button></div>
+<dialog id="calculations-dialog" aria-labelledby="calculations-dialog-title">
+<h2 id="calculations-dialog-title">Ведомость расчётов</h2>
+<p class="muted">Выберите позиции для Excel или печати. Расчёты с исходными значениями примера отмечены в списке.</p>
+<fieldset id="calculations-selection"><legend>Позиции ведомости</legend></fieldset>
+<div class="actions">
+<button type="button" id="calculations-excel" class="primary">Скачать Excel</button>
+<button type="button" id="calculations-print">Печать</button>
+<form method="dialog"><button>Закрыть</button></form>
+</div>
+<p id="calculations-dialog-status" role="status"></p>
+</dialog>
+</div>
+<section id="calculator">
+<div class="intro"><h2 class="calculation-heading">Объём</h2><p>Выберите фигуру и укажите размеры. Результат появится сразу.</p></div>
+<div class="layout">
+<article class="card">
+<h2>Фигура и размеры</h2>
+<div id="shapes" class="shapes" role="group" aria-label="Фигура"></div>
+<label class="units">Единицы измерения<select id="units"><option value="м">Метры (м)</option><option value="см">Сантиметры (см)</option><option value="мм">Миллиметры (мм)</option></select></label>
+<div id="dimensions" class="dimensions"></div>
+<p id="shape-note" class="muted"></p><p id="error" role="status"></p>
+</article>
+<article class="card result">
+<canvas id="figure" width="520" height="290" role="img" aria-describedby="figure-measurements"></canvas>
+<dl id="figure-measurements" class="figure-measurements" aria-label="Обозначения размеров"></dl>
+<div class="result-body" aria-live="polite"><div id="result-label">Объём фигуры</div><output id="volume">—</output><div id="details"></div><div id="formula" class="formula"></div></div>
+</article>
+</div>
+</section>
+<section id="area">
+<div class="intro"><h2 class="calculation-heading">Площадь</h2><p>Рассчитайте площадь оснований, боковой и полной поверхности.</p></div>
+<div class="layout"><article class="card"><h2>Исходные данные</h2><div id="area-shapes" class="shapes" role="group" aria-label="Фигура"></div><p class="muted" id="area-note"></p><div id="area-fields" class="dimensions"></div></article>
+<article class="card volume-result"><h2 class="volume-result-heading">Результат расчёта</h2><canvas class="result-diagram" id="area-diagram" width="520" height="290" role="img" aria-describedby="area-measurements"></canvas><dl id="area-measurements" class="figure-measurements diagram-legend" aria-label="Обозначения размеров"></dl><h2>Полная площадь</h2><output id="area-total" aria-live="polite"></output><p id="area-status" role="status"></p><div id="area-formula" class="formula"></div></article></div>
+</section>
+<section id="excavation">
+<div class="intro"><h2 class="calculation-heading">Разработка грунта с креплением котлована</h2><p>Объём выемки и ведомость ограждения для прямоугольного котлована с вертикальными стенками.</p></div>
+<div class="layout">
+<article class="card">
+<h3>Размеры выемки</h3>
+<div id="excavation-dimensions" class="dimensions"></div>
+<h3>Вид крепления</h3>
+<label>Система по проекту<select id="excavation-mode">
+<option value="boards">Деревянная забирка из досок</option>
+<option value="pipes">Трубы-стойки</option>
+<option value="combined">Трубы-стойки с деревянной забиркой</option>
+<option value="sheet">Стальной шпунт</option>
+</select></label>
+<p id="excavation-hint" class="muted"></p>
+<div id="excavation-shoring"></div>
+<p class="muted">Укажите размеры, шаг и длину элементов из проекта крепления. Расчёт даёт количества для ведомости. Устойчивость стенок, заглубление и распорки определяются проектом.</p>
+<details class="excavation-sources"><summary>Примеры проектных решений</summary>
+<p><a href="https://www.mos.ru/upload/documents/files/7053/Aktsprilojeniyami_Shykinskaya5.pdf#page=95" target="_blank" rel="noopener">План крепления трубами с деревянной забиркой</a></p>
+<p><a href="https://sheetpiling.arcelormittal.com/az-sections" target="_blank" rel="noopener">Стальные шпунтовые профили ArcelorMittal</a></p>
+</details>
+</article>
+<article class="card">
+<figure class="backfill-diagram excavation-preview">
+<canvas id="excavation-preview" width="520" height="250" role="img" aria-label="Объёмная схема выемки с вертикальными стенками" aria-describedby="excavation-preview-caption"></canvas>
+<figcaption id="excavation-preview-caption"><dl id="excavation-measurements" class="figure-measurements diagram-legend" aria-label="Обозначения размеров"></dl></figcaption>
+</figure>
+<h3>Грунт в естественном залегании</h3>
+<output id="excavation-volume" aria-live="polite">—</output>
+<p id="excavation-status" role="status"></p>
+<div id="excavation-formula" class="formula"></div>
+<button id="excavation-to-backfill" type="button">Перенести размеры в обратную засыпку</button><button id="excavation-to-drawing" type="button">Начертить схему</button>
+<h3>Ведомость крепления</h3>
+<p id="excavation-shoring-status" role="status"></p>
+<div id="excavation-shoring-result" class="formula" aria-live="polite"></div>
+</article>
+</div>
+</section>
+<section id="backfill">
+<div class="intro"><h2 class="calculation-heading">Обратная засыпка котлована с конструкцией внутри него</h2><p>Задайте размеры котлована и элементов конструкции. Калькулятор вычтет объём, который они занимают.</p></div>
+<div class="layout">
+<article class="card backfill-inputs">
+<h2>Размеры котлована</h2>
+<label class="check"><input type="checkbox" id="backfill-link-excavation"> Использовать размеры из разработки грунта</label>
+<fieldset id="backfill-shape" class="shape-fieldset">
+<legend>Форма котлована</legend>
+<div class="shapes">
+<label>Усечённая пирамида с разными основаниями<input type="radio" name="backfill-shape" value="frustum" checked></label>
+<label>Прямоугольный котлован с вертикальными стенками<input type="radio" name="backfill-shape" value="box"></label>
+</div>
+</fieldset>
+<p class="muted">Все размеры в метрах.</p>
+<div id="backfill-dimensions" class="dimensions"></div>
+<h2>Тела внутри котлована</h2>
+<div class="dimensions">
+<label>Количество параллелепипедов<select id="backfill-block-count"></select></label>
+<label>Количество цилиндров<select id="backfill-cylinder-count"></select></label>
+</div>
+<div id="backfill-bodies"></div>
+<h2>Материал и уплотнение</h2>
+<div class="dimensions">
+<label>Материал засыпки<select id="backfill-material"><option value="soil">Грунт</option><option value="sand">Песок</option></select></label>
+<label>Коэффициент уплотнения Kу<input id="backfill-compaction" inputmode="decimal" placeholder="Из проекта"></label>
+<label>Максимальная сухая плотность, т/м³<input id="backfill-max-density" inputmode="decimal" placeholder="По испытанию"></label>
+<label>Сухая плотность рыхлого материала, т/м³<input id="backfill-loose-density" inputmode="decimal" placeholder="По исходным данным"></label>
+</div>
+<p class="muted">Для объёма материала до уплотнения укажите коэффициент и обе сухие плотности. Геометрический объём засыпки считается по размерам.</p>
+</article>
+<article class="card backfill-result">
+<figure class="backfill-diagram">
+<canvas id="backfill-diagram" width="520" height="250" role="img" aria-label="Объёмная схема котлована" aria-describedby="backfill-diagram-caption"></canvas>
+<figcaption id="backfill-diagram-caption"><dl id="backfill-measurements" class="figure-measurements diagram-legend" aria-label="Обозначения размеров"></dl></figcaption>
+<div class="actions diagram-actions" role="group" aria-label="Поворот схемы">
+<button type="button" id="backfill-turn-left">Повернуть влево</button>
+<button type="button" id="backfill-turn-right">Повернуть вправо</button>
+<button type="button" id="backfill-reset-view">Исходный вид</button>
+</div>
+</figure>
+<h2>Объём обратной засыпки</h2>
+<output id="backfill-volume" aria-live="polite">—</output>
+<p id="backfill-error" role="status"></p>
+<dl id="backfill-details"></dl>
+<div id="backfill-formula" class="formula"></div>
+<p id="backfill-compaction-status" class="muted" role="status"></p>
+<div id="backfill-compaction-result" class="formula"></div>
+<p class="muted">Расчёт предполагает, что тела целиком внутри котлована и не пересекаются. Если цилиндр полый, засыпка заполняет его внутреннюю полость.</p>
+</article>
+</div>
+</section>
+<section id="rebar">
+<div class="intro"><h2 class="calculation-heading">Арматура</h2><p>Рассчитайте вес арматуры по схеме укладки или по готовому списку стержней.</p></div>
+<div class="layout">
+<article class="card"><h2>Арматура в бетонном теле</h2><div id="rebar-grid-fields" class="dimensions"></div><p class="muted">Прямоугольное тело. В каждой сетке стержни идут в двух направлениях с одинаковым шагом. Защитный слой указан до поверхности арматуры.</p></article>
+<article class="card"><canvas class="result-diagram" id="rebar-diagram" width="520" height="250" role="img" aria-describedby="rebar-measurements"></canvas><dl id="rebar-measurements" class="figure-measurements diagram-legend" aria-label="Обозначения размеров"></dl><h2>Вес арматуры</h2><output id="rebar-grid-weight" aria-live="polite"></output><p id="rebar-grid-units" class="rebar-result-units"></p><p id="rebar-grid-status" role="status"></p><div id="rebar-grid-formula" class="formula"></div><p class="muted">Вес теоретический. Нахлёсты, загибы и выпуски учитываются отдельно.</p></article>
+</div>
+<details class="rebar-list"><summary>Расчёт по готовому списку стержней</summary>
+<div class="layout"><article class="card"><h2>Партии стержней</h2><div id="rebar-rows"></div><button id="rebar-add" type="button">Добавить партию</button></article>
+<article class="card"><h2>Общая масса</h2><output id="rebar-total" aria-live="polite"></output><p id="rebar-length" class="muted"></p><p id="rebar-status" role="status"></p><div id="rebar-formula" class="formula"></div></article></div>
+</details>
+</section>
+<section id="brick">
+<div class="intro"><h2 class="calculation-heading">Кладка</h2><p>Рассчитайте, сколько кирпичей или блоков нужно для стены с учётом проёмов, шва и запаса.</p></div>
+<div class="layout"><article class="card"><h2>Кладка и размеры материала</h2>
+<fieldset id="brick-material" class="shape-fieldset">
+<legend>Материал</legend>
+<div class="shapes">
+<label>Кирпич<input type="radio" name="brick-material" value="brick" checked></label>
+<label>Газоблок<input type="radio" name="brick-material" value="aerated"></label>
+<label>Пеноблок<input type="radio" name="brick-material" value="foam"></label>
+</div>
+</fieldset>
+<div id="brick-fields" class="dimensions"></div>
+<p class="muted">Размеры и шов для каждого материала указаны для примера. Их можно заменить данными вашего проекта.</p></article>
+<article class="card"><canvas class="result-diagram" id="brick-diagram" width="520" height="250" role="img" aria-describedby="brick-measurements"></canvas><dl id="brick-measurements" class="figure-measurements diagram-legend" aria-label="Обозначения размеров"></dl><h2 id="brick-result-heading">Кирпичей к закупке</h2><output id="brick-total" aria-live="polite"></output><p id="brick-status" role="status"></p><div id="brick-formula" class="formula"></div><p class="muted">Расчёт по объёму кладки. Фактический расход зависит от перевязки и подрезки.</p></article></div>
+</section>
+<section id="foundation">
+<div class="intro"><h2 class="calculation-heading">Фундаменты</h2><p>Посчитайте бетон и площадь поверхностей по размерам из проекта.</p></div>
+<div class="layout">
+<article class="card">
+<h3>Тип и размеры фундамента</h3>
+<fieldset id="foundation-type" class="shape-fieldset">
+<legend>Конструкция</legend>
+<div class="shapes">
+<label>Прямоугольная плита<input type="radio" name="foundation-type" value="slab" checked></label>
+<label>Замкнутая прямоугольная лента<input type="radio" name="foundation-type" value="strip"></label>
+<label>Отдельные прямоугольные подошвы<input type="radio" name="foundation-type" value="pad"></label>
+<label>Цилиндрические буронабивные сваи<input type="radio" name="foundation-type" value="pile"></label>
+</div>
+</fieldset>
+<p id="foundation-description" class="muted"></p>
+<div id="foundation-fields" class="dimensions"></div>
+<label class="foundation-reserve">Запас бетона, %<input id="foundation-reserve" inputmode="decimal" value="0"></label>
+</article>
+<article class="card">
+<canvas class="result-diagram" id="foundation-diagram" width="520" height="290" role="img" aria-describedby="foundation-measurements"></canvas><dl id="foundation-measurements" class="figure-measurements diagram-legend" aria-label="Обозначения размеров"></dl>
+<h3>Объём бетона с запасом</h3>
+<output id="foundation-total" aria-live="polite">—</output>
+<p id="foundation-status" role="status"></p>
+<div id="foundation-formula" class="formula"></div>
+<p class="muted">Размеры и запас берите из документации объекта. Площадь боковых поверхностей — геометрическая величина. Опалубку учитывайте по поверхностям, указанным в проекте производства работ.</p>
+</article>
+</div>
+</section>
+</div>
+<section id="earthwork-grid" hidden>
+<div class="intro"><h1>Расчёт земляного баланса</h1><p>Расчёт объёмов между существующей и проектной поверхностями по прямоугольной сетке отметок.</p></div>
+<div class="layout">
+<form id="earth-grid-form" class="card">
+<h2>Исходные данные</h2>
+<div class="dimensions">
+<label>Шаг сетки по X, м<input id="earth-grid-x" inputmode="decimal" value="10" required></label>
+<label>Шаг сетки по Y, м<input id="earth-grid-y" inputmode="decimal" value="10" required></label>
+</div>
+<label for="earth-existing">Существующие отметки, м</label>
+<textarea id="earth-existing" rows="4" required>100,6 100,3 99,8
+100,4 100,0 99,5
+100,1 99,7 99,4</textarea>
+<p class="muted">Каждая строка — ряд узлов. Разделяйте отметки пробелом, табуляцией или точкой с запятой. Десятичные числа можно вводить с запятой или точкой.</p>
+<label>Проектная поверхность<select id="earth-design-mode"><option value="level">Одна отметка на всю площадку</option><option value="grid">Сетка проектных отметок</option></select></label>
+<label id="earth-level-label">Проектная отметка, м<input id="earth-level" inputmode="decimal" value="100"></label>
+<label id="earth-design-grid-label" hidden>Проектные отметки, м<textarea id="earth-design-grid" rows="4">100 100 100
+100 100 100
+100 100 100</textarea></label>
+<div class="actions"><button type="submit" class="primary">Рассчитать баланс</button></div>
+<p id="earth-grid-status" role="status"></p>
+</form>
+<article class="card earth-work-result">
+<h2>Выемка и насыпь</h2>
+<dl id="earth-grid-results"></dl>
+<figure id="earth-grid-figure" hidden>
+<h3>Картограмма земляных масс</h3>
+<p id="earth-map-preview" class="muted">Предпросмотр по примеру. Нажмите «Рассчитать баланс», чтобы включить результат в ведомость.</p>
+<label>Отметки на картограмме<select id="earth-map-labels"><option value="work">Рабочие отметки в узлах</option><option value="levels">Существующие / проектные</option><option value="cells">Выемка / насыпь по ячейкам</option><option value="none">Только зоны</option></select></label>
+<canvas id="earth-grid-canvas" width="880" height="600" role="img" aria-label="Картограмма выемки и насыпи"></canvas>
+<figcaption><dl id="earth-grid-measurements" class="figure-measurements diagram-legend" aria-label="Шаг сетки"></dl><span class="earth-cut-key">Выемка</span><span class="earth-fill-key">Насыпь</span><span class="muted">X направлена вправо. Строки сетки идут сверху вниз.</span></figcaption>
+<button id="earth-map-download" type="button">Скачать картограмму PNG</button>
+</figure>
+<details><summary>Как считается объём</summary><p>Каждая ячейка разделяется диагональю от верхнего левого узла к нижнему правому. Внутри треугольника отметки считаются линейными. Граница нулевой разности делит выемку и насыпь. Объём каждой части считается по площади и средней разности отметок её вершин.</p><p class="muted">Баланс = выемка − насыпь. Положительное значение — избыток грунта по геометрическому объёму. Коэффициенты разрыхления и уплотнения здесь не применяются.</p></details>
+</article>
+</div>
+</section>
+<section id="bridge-volumes" hidden>
+<div class="intro"><h1>Объёмы работ</h1><p>Составьте ведомость по проектным размерам. Элементы разных размеров добавляйте отдельными строками.</p></div>
+<div class="layout">
+<form class="card" id="bridge-form">
+<h2>Элементы и работы</h2>
+<div id="bridge-type" class="shapes" role="group" aria-label="Вид элемента или работы"></div>
+<div id="bridge-rows"></div>
+<div class="actions"><button type="button" id="bridge-add">Добавить ещё позицию этого типа</button></div>
+<p id="bridge-status" role="status"></p>
+</form>
+<article class="card comparison-results" id="bridge-results">
+<h2>Ведомость объёмов</h2>
+<p id="bridge-totals" role="status">Введите размеры элемента.</p>
+<table id="bridge-table" hidden>
+<thead><tr><th scope="col">Позиция</th><th scope="col">Подстановка</th><th scope="col">Объём, м³</th></tr></thead>
+<tbody></tbody></table>
+<p class="muted">Размеры берите из проекта. Пересечения и пустоты учитывайте один раз. Для выемки и насыпи разделяйте участок там, где работа меняет вид. Калькулятор составляет ведомость объёмов.</p><p class="muted">Примеры метода средних площадей: <a href="https://wsdot.wa.gov/eesc/bridge/software/Files/Theoretical.pdf#page=31">плита пролётного строения, WSDOT</a> и <a href="https://highways.fhwa.dot.gov/federal-lands/pddm/dpg/earthwork-design">земляные работы, FHWA</a>.</p>
+</article>
+</div>
+</section>
+<section id="networks" hidden>
+<div class="intro"><h1>Инженерные сети</h1><p>Предварительные расчёты отдельных участков по исходным данным проекта.</p></div>
+<div id="network-modes" class="network-modes" role="group" aria-label="Вид расчёта"></div>
+<div class="layout">
+<form class="card" id="network-form">
+<h2 id="network-input-heading">Исходные данные</h2>
+<p id="network-hint" class="muted"></p>
+<div id="network-fields" class="dimensions"></div>
+<div class="actions network-actions"><button type="submit" class="primary">Рассчитать</button><button type="button" id="network-reset">Вернуть данные примера</button></div>
+<p id="network-status" role="status"></p>
+</form>
+<article class="card network-result">
+<h2 id="network-output-heading">Результат расчёта</h2>
+<output id="network-total" aria-live="polite">—</output>
+<dl id="network-details"></dl>
+<p id="network-assumptions" class="muted"></p>
+<div id="network-formula" class="formula"></div>
+<a id="network-source" target="_blank" rel="noopener">Источник формулы</a>
+</article>
+</div>
+<p class="muted network-note">Результаты рассчитанных режимов доступны в <a href="#calculation-report" data-open-panel="calculations">общей ведомости Excel</a>. Значения при открытии — учебный пример.</p>
+</section>
+<section id="image-volume" hidden>
+<div class="intro"><h1>Расчёт объёма по схеме</h1><p>Загрузите чертёж, фото или скан с подписанными размерами. Проверьте распознанный текст перед расчётом.</p></div>
+<div class="layout">
+<article class="card image-volume-inputs">
+<h2>Чертёж, фото или скан</h2>
+<label class="upload" id="image-volume-drop">Перетащите сюда PDF, PNG или JPEG либо выберите файл<input type="file" id="backfill-image" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"></label>
+<p id="backfill-image-status" class="muted" role="status">Для расчёта нужны подписанные размеры. По фотографии без размеров или масштаба объём определить нельзя.</p>
+<img id="backfill-preview" alt="Загруженное изображение для расчёта" hidden>
+<div id="backfill-recognized" hidden>
+<label id="image-volume-page-field" hidden>Страница PDF<select id="image-volume-page"></select></label>
+<label>Распознанные подписи<textarea id="backfill-image-text" rows="5" aria-describedby="image-dimensions-status"></textarea></label>
+<div class="image-dimensions"><strong>Распознанные размеры</strong><p id="image-dimensions-status" class="muted" role="status"></p><ul id="image-dimensions-list" hidden></ul></div>
+<p class="muted">Проверьте распознавание. Для котлована с вертикальными стенками укажите «Прямоугольный котлован» отдельной строкой и подпишите длину, ширину и глубину. Для остальных форм используйте строки вида «Пирамида: 6 × 4 × 3 м», «Блок: 2 × 1 × 1 м», «Цилиндр: 1,5 × 0 × 0,8 м» — наружный диаметр, внутренний диаметр и высота. Для усечённой пирамиды добавьте строки «Нижнее основание: 6 × 4 м», «Верхнее основание: 3 × 2 м» и «Высота: 3 м».</p>
+<div class="actions"><button id="image-volume-calculate" class="primary" type="button">Рассчитать объём</button><button id="backfill-import" type="button">Перенести в обратную засыпку</button></div>
+</div>
+</article>
+<article class="card"><h2 id="image-volume-heading">Расчёт объёма</h2><output id="image-volume-result" aria-live="polite">—</output><div class="formula" id="image-volume-formula"></div></article>
+</div>
+</section>
+<section id="drawing" hidden>
+<div class="intro"><h1>Начертить схему</h1><p>Опишите фигуру и размеры или задайте линии и контуры координатами. Для котлована также доступны поля с размерами и связь с расчётом грунта.</p></div>
+<div class="layout custom-drawing">
+<form id="schema-form" class="card">
+<h2>Схема по исходным данным</h2>
+<label>Описание или координаты<textarea id="schema-prompt" rows="8" required placeholder="Фундамент 6 × 4 × 0,5 м"></textarea></label>
+<p class="muted">Для совмещённой схемы укажите котлован и слои снизу вверх. Элементы размещаются по центру. Размеры прямоугольных элементов — в метрах. Для кольца укажите диаметр с единицей измерения.</p>
+<div class="actions"><button type="submit" class="primary">Построить схему</button><button type="button" id="schema-example">Вставить пример</button></div>
+<p id="schema-status" class="muted" role="status"></p>
+<details>
+<summary>Поддерживаемые запросы и координаты</summary>
+<p>Примеры размеров в метрах: «Котлован 10 × 6 × 3 м», «Фундамент 6 × 4 × 0,5 м», «Цилиндр 2 × 4 м» (диаметр и высота), «Труба 2 × 1,6 × 4 м» (наружный и внутренний диаметры, высота), «Усечённая пирамида 3 × 2 × 6 × 4 × 3 м» (нижнее основание, верхнее основание, высота).</p>
+<p>Для произвольного контура укажите по строкам «Вид: План», «Линия: X₁ Y₁; X₂ Y₂», «Контур: X₁ Y₁; X₂ Y₂; X₃ Y₃» или «Окружность: X Y; радиус». Для другого вида начните новую группу с «Вид: Разрез А–А».</p>
+</details>
+</form>
+<article class="card"><h2>Виды по вашему запросу</h2><p id="schema-empty" class="muted">Здесь появятся построенные виды.</p><div id="schema-results"></div></article>
+</div>
+<article class="card excavation-drawing">
+<h2>Исходные размеры котлована</h2>
+<div id="drawing-dimensions" class="dimensions"></div>
+<label class="check"><input type="checkbox" id="drawing-linked"> Использовать размеры и крепление из разработки грунта</label>
+<h2>Виды и разрез</h2>
+<div class="dimensions">
+<label>Вид сбоку<select id="excavation-elevation"><option value="length">Со стороны длины</option><option value="width">Со стороны ширины</option></select></label>
+<label>Разрез<select id="excavation-cut"><option value="none">Не показывать</option><option value="length">Продольный А–А</option><option value="width">Поперечный А–А</option></select></label>
+<label id="excavation-offset-label" hidden>Смещение линии разреза от края, м<input id="excavation-offset" inputmode="decimal" placeholder="По центру"></label>
+</div>
+<p id="excavation-drawing-status" class="muted" role="status">Введите размеры или подключите расчёт разработки грунта.</p>
+<div class="layout">
+<figure><canvas id="excavation-plan" aria-describedby="excavation-plan-measurements" width="620" height="300" role="img" aria-label="Вид сверху"></canvas><figcaption>Вид сверху</figcaption><dl id="excavation-plan-measurements" class="figure-measurements diagram-legend" aria-label="Обозначения размеров"></dl><button type="button" data-excavation-download="plan">Скачать план PNG</button></figure>
+<figure><canvas id="excavation-side" aria-describedby="excavation-side-measurements" width="620" height="300" role="img" aria-label="Вид сбоку"></canvas><figcaption>Вид сбоку</figcaption><dl id="excavation-side-measurements" class="figure-measurements diagram-legend" aria-label="Обозначения размеров"></dl><button type="button" data-excavation-download="side">Скачать вид сбоку PNG</button></figure>
+<figure id="excavation-section-view" hidden><canvas id="excavation-section" aria-describedby="excavation-section-measurements" width="620" height="300" role="img" aria-label="Разрез А–А"></canvas><figcaption>Разрез А–А</figcaption><dl id="excavation-section-measurements" class="figure-measurements diagram-legend" aria-label="Обозначения размеров"></dl><button type="button" data-excavation-download="section">Скачать разрез PNG</button></figure>
+</div>
+</article>
+</section>
+<section id="comparison" hidden>
+<div class="intro"><h1>Сравнение ведомостей</h1><p>Загрузите две ведомости в формате XLSX, CSV, TSV, PDF, PNG или JPEG. Для PDF и изображений проверьте распознанные строки, затем выберите столбцы для сравнения.</p></div>
+<form class="card" id="comparison-form">
+<div class="dimensions">
+<fieldset><legend>Исходная ведомость</legend><label>Файл<input type="file" id="compare-old" aria-describedby="compare-old-name" accept=".xlsx,.csv,.tsv,.pdf,.png,.jpg,.jpeg" required></label><output class="selected-file-name" for="compare-old" id="compare-old-name" aria-live="polite" hidden></output><div id="compare-old-fields"></div></fieldset>
+<fieldset><legend>Новая ведомость</legend><label>Файл<input type="file" id="compare-new" aria-describedby="compare-new-name" accept=".xlsx,.csv,.tsv,.pdf,.png,.jpg,.jpeg" required></label><output class="selected-file-name" for="compare-new" id="compare-new-name" aria-live="polite" hidden></output><div id="compare-new-fields"></div></fieldset>
+</div>
+<div class="actions network-actions"><button type="submit" class="primary">Сравнить ведомости</button></div>
+<p id="compare-status" role="status"></p>
+</form>
+<div id="compare-results" class="card comparison-results" hidden></div>
+</section>
+<section id="text-table" hidden>
+<div class="intro"><h1>Преобразование текста в Excel</h1><p>Загрузите русскоязычный документ или вставьте текст, чтобы разложить его по строкам.</p></div>
+<div class="layout"><article class="card">
+<h2>Исходный текст</h2>
+<label class="upload">PDF, DOCX, TXT, CSV, TSV, MD, PNG или JPEG<input type="file" id="table-file" aria-describedby="table-file-name" accept=".pdf,.docx,.txt,.csv,.tsv,.md,.png,.jpg,.jpeg"></label><output class="selected-file-name" for="table-file" id="table-file-name" aria-live="polite" hidden></output>
+<p id="table-status" class="muted" role="status"></p>
+<label id="table-page-label" hidden>Страница PDF<select id="table-page"></select></label>
+<label>Текст для таблицы<textarea id="table-text" rows="10" placeholder="Например, 05.12.2026 — приёмка материалов"></textarea></label>
+<label class="check"><input type="checkbox" id="table-dated" checked> Разбить и отсортировать по датам</label>
+<button id="table-build" class="primary" type="button">Преобразовать в таблицу</button>
+</article><article class="card"><h2>Предпросмотр таблицы</h2><p id="table-preview-status" class="muted" role="status">Здесь появятся строки Excel.</p><div id="table-preview" role="region" aria-label="Предпросмотр строк Excel" tabindex="0"></div><button id="table-export" type="button" disabled>Скачать Excel</button></article></div>
+</section>
+<section id="ppr" hidden>
+<div class="intro"><h1>Создать ППР</h1><p>Заполните сведения об объекте или загрузите исходные данные для подготовки черновика.</p></div>
+<div class="layout ppr-layout">
+<form id="ppr-form" class="card">
+<h2>Исходные данные</h2>
+<label class="upload">Загрузить данные (.txt, .md, .csv, .json)<input id="files" type="file" multiple accept=".txt,.md,.csv,.json"></label>
+<p id="file-status" class="muted" role="status">Файлы обрабатываются в браузере.</p>
+<div id="ppr-fields"></div>
+<label class="check"><input type="checkbox" id="include-volume"> Добавить текущий расчёт объёма</label>
+<button class="primary" type="submit">Сформировать черновик</button>
+</form>
+<article class="card">
+<h2>Черновик ППР</h2>
+<p class="muted">Перед применением черновик проверяет ответственный специалист. Схемы и графики приложите по объекту.</p>
+<label class="draft-label">Текст документа<textarea id="draft" rows="19" placeholder="Здесь появится редактируемый черновик"></textarea></label>
+</article>
+</div>
+</section>
+<section id="project" hidden>
+<div class="intro"><h1>Поиск по проекту</h1><p>Загрузите PDF с текстом и задайте вопрос по документу.</p></div>
+<article class="card project-card">
+<label class="upload">Проект в PDF (до 50 МБ)<input id="project-file" type="file" accept=".pdf,application/pdf"></label>
+<p id="project-status" class="muted" role="status">Документ обрабатывается локально.</p>
+<form id="project-form" hidden>
+<label>Вопрос по проекту<input id="project-query" type="search" required maxlength="250" placeholder="Например, какая марка бетона для фундамента?"></label>
+<button type="submit" class="primary">Найти ответ</button>
+</form>
+<div id="project-results" aria-live="polite"></div>
+</article>
+</section>
+<section id="workspace-guide" hidden>
+<div class="intro"><h1>Как начать</h1><p>Выберите задачу и пройдите путь от исходных размеров до результата.</p></div>
+<div class="layout guide-layout">
+<article class="card">
+<h2>Первый расчёт</h2>
+<ol class="guide-steps">
+<li>Откройте калькулятор объёмов и выберите фигуру.</li>
+<li>Выберите единицы и введите размеры из чертежа. Для пирамиды вводите перпендикулярную высоту.</li>
+<li>Сверьте формулу и итог. Например, пирамида с основанием 6 × 4 м и высотой 9 м даёт 72 м³.</li>
+</ol>
+<a href="#calculator" data-open-panel="calculations">Открыть калькулятор объёмов</a>
+</article>
+<article class="card">
+<h2>Котлован и ведомость</h2>
+<ol class="guide-steps">
+<li>Введите длину, ширину и глубину выемки в разделе «Разработка грунта».</li>
+<li>Нажмите «Перенести размеры в обратную засыпку» и добавьте тела, которые занимают часть котлована.</li>
+<li>Проверьте формулы и скачайте ведомость Excel через кнопку «Подготовить ведомость Excel» перед калькуляторами.</li>
+</ol>
+<a href="#excavation" data-open-panel="calculations">Перейти к разработке грунта</a>
+</article>
+<article class="card">
+<h2>Работа с проектом и сканом</h2>
+<p>Для поиска по проекту загрузите PDF с текстовым слоем. В результатах будут фрагменты и ссылки на страницы. Для сканов используйте «Преобразование текста в Excel» и сверьте распознанные строки перед выгрузкой.</p>
+<div class="actions"><a href="#project" data-open-panel="project">Найти в проекте</a><a href="#text-table" data-open-panel="text-table">Открыть «Преобразование текста в Excel»</a></div>
+</article>
+<article class="card">
+<h2>Задача для специалиста</h2>
+<p>Если рельеф или проектная отметка меняются по площадке, задайте две сетки высот и получите отдельные объёмы выемки и насыпи.</p>
+<a href="#earthwork-grid" data-open-panel="earthwork-grid">Рассчитать земляной баланс</a>
+</article>
+</div>
+</section>
+<section id="feedback" hidden>
+<article class="card project-card">
+<h1>Обратная связь</h1>
+<p>Сообщите об ошибке или предложите улучшение. Сообщение сохранится в журнале этой локальной версии сайта.</p>
+<form id="feedback-form" class="fields">
+<label>Тема<input name="subject" required maxlength="120"></label>
+<label>Email для ответа <span class="muted">(необязательно)</span><input name="email" type="email" autocomplete="email" maxlength="254"></label>
+<label class="feedback-message">Сообщение<textarea name="message" rows="6" required maxlength="4000"></textarea></label>
+<div><label class="check"><input type="checkbox" name="consent" value="2026-12-11-draft" required> Даю согласие на обработку персональных данных для ответа на обращение.</label><a href="/feedback-consent/">Текст согласия</a> · <a href="/privacy/">Политика обработки персональных данных</a></div>
+<div class="actions"><button type="submit" class="primary">Отправить сообщение</button></div>
+<p id="feedback-status" role="status" aria-live="polite"></p>
+</form>
+</article>
+</section>
+</main>
+<footer>Помощник инженера</footer>
+<pre id="print-copy"></pre>
+</body></html>
+
+
+
+
+
+
+
+

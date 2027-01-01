@@ -1,0 +1,223 @@
+---
+const suggestions = [
+  {
+    question: 'Что входит в папку на ЗОС?',
+    answer: 'По справке сайта перед итоговой проверкой комплектуют **исполнительную документацию и протоколы испытаний**, сверяют работы с проектом и оформленными изменениями и проверяют устранение замечаний. Требования для конкретного объекта уточняйте в органе стройнадзора. Подробнее — в разделе «Нормативный чат».',
+  },
+  {
+    question: 'Что входит в полный пакет исполнительной документации?',
+    hidden: true,
+    answer: 'В полный пакет входят **исполнительные схемы (ИС), акты и приложения**. Комплект готовим по исходным данным объекта. Объём работ, сроки и стоимость обсуждаются индивидуально.',
+  },
+  {
+    question: 'Где рассчитать объём бетона?',
+    hidden: true,
+    answer: 'Откройте раздел **«Расчёт объёмов»**. Для прямоугольной мостовой плиты можно начать с примера на главной: задайте длину, ширину и толщину, затем нажмите «Открыть расчёт с этими размерами».',
+  },
+  {
+    question: 'Как подготовить черновик ППР?',
+    answer: 'В разделе **«Подготовка ППР»** заполните сведения об объекте или загрузите исходные данные. Нажмите «Сформировать черновик». Черновик можно отредактировать прямо на странице.',
+  },
+  {
+    question: 'Как узнать стоимость работ?',
+    hidden: true,
+    answer: '**Стоимость, сроки и объём работ обсуждаются индивидуально.** В форме «Обратная связь» опишите задачу, приложимые исходные данные и желаемый срок.',
+  },
+  {
+    question: 'Требования к проектной документации?',
+    answer: 'Состав разделов определяют по **Положению № 87** с учётом вида объекта. Для здания проверьте пункты 3.1 и 3.4: там описаны состав документации и случаи включения сметы. Перед применением сверьте редакцию. Источники и подробности есть в разделе «Нормативный чат».',
+  },
+];
+---
+<div class="assistant-widget">
+  <button class="assistant-toggle" type="button" aria-label="Открыть ИИ-ассистента" aria-expanded="false" aria-controls="assistant-panel">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8m-8 3h5"/></svg>
+  </button>
+  <section id="assistant-panel" class="assistant-panel" aria-labelledby="assistant-title" data-answers={JSON.stringify(suggestions.map(({ question, answer }) => [question, answer]))} hidden>
+    <div class="assistant-heading">
+      <img src="/favicon.svg?v=globe" width="36" height="36" alt="" />
+      <div><h2 id="assistant-title">Помощник инженера</h2><p>ИИ-консультант</p></div>
+      <button class="assistant-close" type="button" aria-label="Закрыть чат">×</button>
+    </div>
+    <div class="assistant-content">
+      <div class="assistant-welcome">
+        <p><strong>Здравствуйте!</strong> Подскажу, как пользоваться инструментами сайта и какие работы можно заказать.</p>
+      </div>
+      <div class="assistant-history" role="log" aria-label="Сообщения чата"></div>
+    </div>
+    <form class="assistant-form">
+      <div class="assistant-suggestions" role="group" aria-label="Частые вопросы">
+        {suggestions.filter(({ hidden }) => !hidden).map(({ question }) => <button type="button">{question}</button>)}
+      </div>
+      <div class="assistant-composer">
+        <textarea id="assistant-question" aria-label="Ваш вопрос" rows="1" maxlength="900" placeholder="Задайте вопрос…" required></textarea>
+        <button type="submit" aria-label="Отправить">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg>
+        </button>
+        <p class="assistant-note">ИИ может ошибаться. Важные детали уточняйте через <a href="/feedback/">обратную связь</a>.</p>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script>
+  type Message = { role: 'user' | 'assistant'; content: string; offerFeedback?: boolean };
+  const toggle = document.querySelector<HTMLButtonElement>('.assistant-toggle')!;
+  const widget = toggle.closest<HTMLElement>('.assistant-widget')!;
+  const panel = document.querySelector<HTMLElement>('#assistant-panel')!;
+  const close = document.querySelector<HTMLButtonElement>('.assistant-close')!;
+  const history = document.querySelector<HTMLElement>('.assistant-history')!;
+  const contentArea = document.querySelector<HTMLElement>('.assistant-content')!;
+  const form = document.querySelector<HTMLFormElement>('.assistant-form')!;
+  const question = document.querySelector<HTMLTextAreaElement>('#assistant-question')!;
+  const storageKey = 'engineering-assistant-messages';
+  let messages: Message[] = [];
+  try {
+    messages = JSON.parse(sessionStorage.getItem(storageKey) || '[]');
+  } catch {
+    // The chat also works when session storage is disabled.
+  }
+
+  function showMessage(message: Message) {
+    const bubble = document.createElement('p');
+    bubble.className = message.role === 'user' ? 'assistant-user' : 'assistant-reply';
+    const parts = message.role === 'assistant' ? message.content.split(/\*\*([^*\n]+)\*\*/) : [message.content];
+    parts.forEach((part, index) => {
+      if (index % 2 === 0) bubble.append(part);
+      else {
+        const bold = document.createElement('strong');
+        bold.textContent = part;
+        bubble.append(bold);
+      }
+    });
+    if (message.role === 'assistant' && message.offerFeedback) {
+      const contact = document.createElement('a');
+      contact.href = '/feedback/';
+      contact.textContent = 'форму обратной связи';
+      bubble.append(' ', contact, '.');
+    }
+    history.append(bubble);
+    contentArea.scrollTop = contentArea.scrollHeight;
+  }
+
+  function addMessage(message: Message) {
+    messages = [...messages, message].slice(-50);
+    try { sessionStorage.setItem(storageKey, JSON.stringify(messages)); } catch {}
+    showMessage(message);
+  }
+  messages.forEach(showMessage);
+
+  // Mobile keyboards can shrink or pan the visual viewport without resizing the page layout.
+  const viewport = window.visualViewport;
+  if (viewport) {
+    const syncViewport = () => {
+      const bottomInset = Math.max(0, document.documentElement.clientHeight - viewport.height - viewport.offsetTop);
+      widget.style.setProperty('--chat-viewport-height', `${viewport.height}px`);
+      widget.style.setProperty('--chat-viewport-inset', `${bottomInset}px`);
+      widget.toggleAttribute('data-keyboard', viewport.scale === 1 && document.documentElement.clientHeight - viewport.height > 100);
+    };
+    viewport.addEventListener('resize', syncViewport);
+    viewport.addEventListener('scroll', syncViewport);
+    window.addEventListener('resize', syncViewport);
+    syncViewport();
+  }
+
+  function setOpen(open: boolean) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Закрыть ИИ-ассистента' : 'Открыть ИИ-ассистента');
+    if (open) {
+      close.focus();
+      contentArea.scrollTop = messages.length ? contentArea.scrollHeight : 0;
+    } else toggle.focus();
+  }
+  toggle.addEventListener('click', () => setOpen(panel.hidden));
+  close.addEventListener('click', () => setOpen(false));
+  panel.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
+  const normalizeQuestion = (text: string) => text.trim().toLocaleLowerCase('ru').replace(/\s+/g, ' ').replace(/[?.!]+$/, '').trimEnd();
+  const entries: [string, string][] = JSON.parse(panel.dataset.answers ?? '[]');
+  const answers = new Map(entries.map(([prompt, answer]) => [normalizeQuestion(prompt), answer]));
+  for (const suggestion of panel.querySelectorAll<HTMLButtonElement>('.assistant-suggestions button')) {
+    const prompt = suggestion.textContent?.trim() ?? '';
+    suggestion.addEventListener('click', () => {
+      question.value = prompt;
+      form.requestSubmit();
+      question.focus();
+    });
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const content = question.value.trim();
+    if (!content) return;
+    const message = { role: 'user', content } as const;
+    addMessage(message);
+    question.value = '';
+    const localAnswer = answers.get(normalizeQuestion(content));
+    addMessage({
+      role: 'assistant',
+      content: localAnswer ?? 'У меня нет готового ответа на этот вопрос. Напишите нам через',
+      offerFeedback: !localAnswer,
+    });
+  });
+</script>
+
+<style>
+  .assistant-widget {
+    --chat-accent: var(--blue);
+    --chat-paper: var(--background);
+    --chat-bubble: var(--surface);
+    --chat-ink: var(--ink);
+    --chat-line: var(--line);
+    position: fixed;
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    bottom: calc(var(--chat-viewport-inset, 0px) + max(1rem, env(safe-area-inset-bottom)));
+    z-index: 20;
+  }
+  .assistant-toggle, .assistant-close { display: grid; place-items: center; padding: 0; }
+  .assistant-toggle { width: 3.5rem; height: 3.5rem; border-radius: 50%; margin-left: auto; background: var(--chat-accent); color: white; box-shadow: 0 4px 16px #2d684b38; }
+  .assistant-close { width: 2.75rem; height: 2.75rem; color: #e4f0e7; background: transparent; font-size: 1.5rem; }
+  .assistant-panel {
+    position: absolute;
+    right: 0;
+    bottom: 4.25rem;
+    display: grid;
+    width: min(25rem, calc(100vw - 2rem));
+    height: min(35rem, calc(var(--chat-viewport-height, 100dvh) - 6.25rem - env(safe-area-inset-bottom)));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    background: var(--chat-paper);
+    color: var(--chat-ink);
+    border: 1px solid var(--chat-line);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 16px 48px #243d2d2b;
+  }
+  .assistant-panel[hidden] { display: none; }
+  .assistant-heading { display: flex; align-items: center; gap: .7rem; padding: .8rem .65rem .8rem 1rem; color: #fff; background: var(--chat-accent); }
+  .assistant-heading img { border-radius: .6rem; }
+  .assistant-heading h2 { font-size: 1.1rem; margin: 0; }
+  .assistant-heading p { margin: .15rem 0 0; color: #e4f0e7; font-size: .8rem; }
+  .assistant-close { margin-inline-start: auto; }
+  .assistant-content { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 1rem; }
+  .assistant-welcome p { max-width: 90%; margin: 0; padding: .7rem .85rem; background: var(--chat-bubble); border-radius: .85rem .85rem .85rem .25rem; }
+  .assistant-suggestions { display: flex; gap: .4rem; overflow-x: auto; padding: .5rem .85rem; scrollbar-width: thin; }
+  .assistant-suggestions button { flex: 0 0 auto; max-width: 100%; min-height: 2.25rem; padding: .35rem .7rem; color: var(--chat-accent); background: var(--surface); border: 1px solid var(--chat-line); border-radius: 999px; font-size: .8rem; }
+  .assistant-suggestions button:hover { background: #e4f0e7; }
+  .assistant-history:not(:empty) { margin-top: 1rem; }
+  .assistant-history :global(p) { width: fit-content; max-width: 90%; padding: .65rem .8rem; margin: 0 0 .45rem; border-radius: .85rem .85rem .85rem .25rem; background: var(--chat-bubble); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .assistant-history :global(.assistant-user) { margin-inline-start: auto; background: #e4f0e7; border-radius: .85rem .85rem .25rem .85rem; }
+  .assistant-history :global(.assistant-reply a) { display: inline-block; text-decoration: underline; }
+  .assistant-form { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .assistant-composer { display: grid; grid-template-columns: minmax(0, 1fr) 2.75rem; gap: .5rem; padding: .7rem .85rem .85rem; background: var(--surface); border-top: 1px solid var(--chat-line); }
+  .assistant-composer textarea { width: 100%; min-height: 2.75rem; max-height: 5.5rem; margin: 0; resize: vertical; font-size: 1rem; overflow-wrap: anywhere; color: var(--chat-ink); background: var(--chat-paper); border-color: var(--chat-accent); border-radius: .7rem; }
+  .assistant-composer button { display: grid; place-items: center; align-self: start; min-height: 2.75rem; padding: 0; color: #fff; background: var(--chat-accent); border-radius: .7rem; }
+  .assistant-note { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.35; text-align: center; }
+  .assistant-note a { color: var(--chat-accent); text-decoration: underline; }
+  @media (max-width: 600px), (pointer: coarse) {
+    .assistant-widget[data-keyboard] .assistant-panel {
+      bottom: 0;
+      height: min(35rem, calc(var(--chat-viewport-height, 100dvh) - 2rem - env(safe-area-inset-bottom)));
+    }
+  }
+</style>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="384" viewBox="0 0 640 384">
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#2e483e"/></pattern>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v8" stroke="#679482" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="640" height="384" fill="#192c26"/>
+  <path d="M0 0h640v48H0zM0 353h640v31H0z" fill="#274338"/>
+  <rect x="14" y="58" width="612" height="285" fill="url(#grid)" stroke="#4a665a"/>
+  <g fill="#e1f3e7" font-family="system-ui,sans-serif" font-size="16">
+    <text x="20" y="30" font-weight="700">Железобетонная плита</text>
+    <text x="375" y="30" font-size="13">План</text>
+    <text x="435" y="30" font-size="13">Размеры</text>
+    <text x="525" y="30" font-size="13">Разрез</text>
+    <text x="25" y="374" font-size="13">Модель</text>
+    <text x="552" y="374" font-size="13">Размеры в мм</text>
+    <text x="106" y="104">План</text>
+    <text x="106" y="277">Разрез А–А</text>
+  </g>
+  <g fill="none" stroke="#9ad7b5" stroke-width="2">
+    <rect x="106" y="120" width="395" height="104"/>
+    <rect x="106" y="289" width="395" height="22" fill="url(#hatch)"/>
+    <path d="M122 171h363" stroke-dasharray="8 5"/>
+  </g>
+  <g fill="none" stroke="#e1f3e7" stroke-width="1">
+    <path d="M106 113V83m395 30V83M106 91h395m-4 4 8-8m-403 8 8-8"/>
+    <path d="M509 120h32m-32 104h32m-9-104v104m-4-100 8-8m-8 112 8-8"/>
+    <path d="M509 289h32m-32 22h32m-9-22v22m-4-18 8-8m-8 30 8-8"/>
+  </g>
+  <g fill="#e1f3e7" font-family="system-ui,sans-serif" font-size="14">
+    <text x="303" y="82" text-anchor="middle">12 000</text>
+    <text x="543" y="177">8 000</text>
+    <text x="543" y="305">250</text>
+    <text x="86" y="176">А</text>
+    <text x="510" y="176">А</text>
+  </g>
+</svg>

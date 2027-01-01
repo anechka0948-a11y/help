@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import VolumeExample from '../components/VolumeExample.astro';
+import { sections } from '../data.js';
+const description = 'Рабочие инструменты проектировщиков и инженеров ПТО. Рассчитайте объём, подготовьте схему или ведомость Excel.';
+---
+<Layout title="Помощник инженера" description={description}>
+  <section class="hero">
+    <div><h1>Помощник<br />инженера</h1><p class="lead">{description}</p><div class="actions"><a class="button" href="/volumes/">Рассчитать объём →</a><a class="button" href="/normative-chat/">Спросить по нормативам →</a><a class="button" href="/ppr/">Подготовить ППР →</a></div></div>
+    <img class="hero-visual" src="/engineering-hero-workspace.png" width="1536" height="1024"
+      alt="Рабочее место проектировщика с ноутбуком, схемой железобетонной плиты и бумажным чертежом."
+      fetchpriority="high" />
+  </section>
+  <VolumeExample />
+  <section class="catalog" id="tools" aria-labelledby="tools-title"><div class="catalog-heading"><h2 id="tools-title">Инструменты и услуги</h2></div><div class="cards">{sections.map(section => <a class="card" href={'/' + section.id + '/'}><span class="icon" aria-hidden="true">{section.icon}</span><h3>{section.title}</h3><p>{section.description}</p><span class="arrow" aria-hidden="true">↗</span></a>)}</div></section>
+</Layout>
+<style is:inline>.hero .actions{gap:.65rem}.hero .actions > .button{justify-content:center;text-align:center;padding-inline:.75rem;white-space:nowrap}@media(min-width:1024px){.hero .actions{flex-wrap:nowrap}.hero .actions > .button{font-size:.875rem}}@media(max-width:649px){.hero .actions > .button{flex:1 0 auto}}</style>

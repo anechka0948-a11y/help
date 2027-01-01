@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EngineeringTool from '../components/EngineeringTool.astro';
+import { sections, services } from '../data.js';
+
+export function getStaticPaths() {
+  return sections.map(section => ({params: {section: section.id}, props: {section}}));
+}
+
+const { section } = Astro.props;
+const {id, title, description} = section;
+---
+<Layout title={title + ' · Помощник инженера'} description={description}>
+  <div class="intro">
+    <a href="/">← Главная</a>
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+  </div>
+  {id === 'services' ? (
+    <><div class="cards">{services.map(service => (
+      <article class="card">
+        <h2>{service.title}</h2>
+        <p>{service.description}</p>
+      </article>
+    ))}</div>
+    <p class="service-terms">Объём работ, сроки и стоимость обсуждаются индивидуально с учётом задачи и объёма работ.</p>
+    <p class="service-contact"><a class="button" href="https://t.me/anna_inzhener">Написать в Telegram</a></p></>
+  ) : <EngineeringTool page={id} />}
+</Layout>
+
+<style>
+  .service-terms { max-width: 64ch; margin: 1.5rem 0 0; color: var(--muted); }
+  .service-contact { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1rem 0 0; }
+</style>

@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import { sections } from '../data.js';
+import AssistantWidget from '../components/AssistantWidget.astro';
+const { title, description, noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/fonts/manrope.css" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <link rel="icon" href="/favicon.svg?v=globe" />
+</head>
+<body>
+  <header><div class="shell header">
+    <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}><img src="/favicon.svg?v=globe" width="38" height="38" alt="" /> Помощник инженера</a>
+    <button class="site-menu-toggle" type="button" aria-controls="site-nav">Разделы</button>
+    <nav id="site-nav" class="site-nav" aria-label="Разделы сайта"><a href="/normative-chat/" aria-current={path === "/normative-chat" ? "page" : undefined}>Нормативный чат</a>{sections.map(section => <a href={'/' + section.id + '/'} aria-current={path === '/' + section.id ? 'page' : undefined}>{section.nav}</a>)}</nav>
+  </div></header>
+  <main class="shell"><slot /></main>
+  <footer><div class="shell footer"><a href="/">Помощник инженера</a><a href="/feedback/">Обратная связь</a><a href="/privacy/">Политика обработки персональных данных</a></div></footer>
+<script>
+  const viewport = window.visualViewport;
+  const mobile = window.matchMedia('(max-width: 650px)');
+  if (viewport) {
+    let pendingFrame = 0;
+    const keepFieldVisible = () => {
+      cancelAnimationFrame(pendingFrame);
+      pendingFrame = requestAnimationFrame(() => {
+        const field = document.activeElement;
+        const editing = mobile.matches && viewport.scale === 1 &&
+          field instanceof HTMLElement &&
+          field.matches('main textarea:not([readonly]), main input:not([readonly]):not([type=checkbox],[type=radio],[type=range],[type=file],[type=button],[type=submit])');
+        const covered = editing ? Math.max(0, document.documentElement.clientHeight - viewport.height - viewport.offsetTop) : 0;
+        document.body.style.setProperty('--mobile-keyboard-inset', `${covered}px`);
+        if (!editing) return;
+        const bounds = field.getBoundingClientRect();
+        const top = viewport.offsetTop + 12;
+        const bottom = viewport.offsetTop + viewport.height - 16;
+        if (bounds.top < top || bounds.height > bottom - top) {
+          if (bounds.top < top || bounds.top > bottom - 44) window.scrollBy(0, bounds.top - top);
+        } else if (bounds.bottom > bottom) {
+          window.scrollBy(0, bounds.bottom - bottom);
+        }
+      });
+    };
+    viewport.addEventListener('resize', keepFieldVisible);
+    document.addEventListener('focusin', keepFieldVisible);
+    document.addEventListener('focusout', keepFieldVisible);
+  }
+
+  const toggle = document.querySelector<HTMLButtonElement>('.site-menu-toggle');
+  const nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    const setOpen = (open: boolean) => toggle.setAttribute('aria-expanded', String(open));
+    setOpen(false);
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    toggle.closest('header')?.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+      setOpen(false);
+      toggle.focus();
+    });
+  }
+</script>
+<AssistantWidget />
+</body>
+</html>

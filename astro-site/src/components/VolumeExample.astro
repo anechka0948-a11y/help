@@ -1,0 +1,153 @@
+<section class="try-volume" aria-labelledby="try-volume-title">
+  <div>
+    <h2 id="try-volume-title">Сколько бетона нужно для ж/б плиты?</h2>
+    <p>Меняйте длину, ширину и толщину плиты, чтобы сразу увидеть её форму и объём бетона.</p>
+    <div class="slab-size">
+      <div>
+        <label for="try-length-range">Длина <span id="try-length-value" aria-hidden="true">12 м</span></label>
+        <input id="try-length-range" type="range" min="0.1" max="500" step="0.1" value="12" aria-valuetext="12 м" />
+      </div>
+      <div>
+        <label for="try-width-range">Ширина <span id="try-width-value" aria-hidden="true">8 м</span></label>
+        <input id="try-width-range" type="range" min="0.1" max="500" step="0.1" value="8" aria-valuetext="8 м" />
+      </div>
+    </div>
+    <label for="try-thickness">Толщина плиты <span id="try-thickness-value">25 см</span></label>
+    <input id="try-thickness" type="range" min="15" max="50" step="1" value="25" aria-valuetext="25 см" />
+    <div class="range-scale" aria-hidden="true"><span>15 см</span><span>50 см</span></div>
+    <a id="try-volume-link" href="/volumes/?demoSlabThickness=25#bridge-volumes">Открыть расчёт с этими размерами →</a>
+  </div>
+  <div class="try-result">
+    <svg viewBox="0 0 360 176" aria-hidden="true">
+      <g stroke="#2d684b" stroke-width="2" stroke-linejoin="round">
+        <path id="try-slab-front" d="M66 99H248V122H66Z" fill="#d4e9da" />
+        <path id="try-slab-side" d="M248 99L310 54V77L248 122Z" fill="#adcbb7" />
+        <path id="try-slab-top" d="M66 99L128 54H310L248 99Z" fill="#eef7ef" />
+      </g>
+      <g fill="none" stroke="#6b8576" stroke-width="1.5" stroke-linecap="round">
+        <path id="try-slab-length-line" d="M128 34H310m-182-6v12m182-12v12" />
+        <path id="try-slab-width-line" d="M45 87L107 42m-65 41 6 8m56-53 6 8" />
+        <path id="try-slab-dimension" d="M316 54h14m-7 0v23m-7 0h14" />
+      </g>
+      <text id="try-slab-length-label" x="219" y="23">12 м</text>
+      <text id="try-slab-width-label" x="61" y="54" transform="rotate(-36 61 54)">8 м</text>
+      <text id="try-slab-thickness-label" x="341" y="66" transform="rotate(-90 341 66)">25 см</text>
+    </svg>
+    <p class="try-result-label">Объём бетона</p>
+    <output id="try-volume-result" for="try-length-range try-width-range try-thickness">24 м³</output>
+    <p id="try-volume-difference">Исходная толщина — 25 см</p>
+  </div>
+</section>
+<script>
+  const thickness = document.querySelector<HTMLInputElement>('#try-thickness')!;
+  const lengthRange = document.querySelector<HTMLInputElement>('#try-length-range')!;
+  const widthRange = document.querySelector<HTMLInputElement>('#try-width-range')!;
+  const lengthValue = document.getElementById('try-length-value')!;
+  const widthValue = document.getElementById('try-width-value')!;
+  const thicknessValue = document.getElementById('try-thickness-value')!;
+  const volume = document.getElementById('try-volume-result')!;
+  const difference = document.getElementById('try-volume-difference')!;
+  const front = document.getElementById('try-slab-front')!;
+  const side = document.getElementById('try-slab-side')!;
+  const top = document.getElementById('try-slab-top')!;
+  const lengthLine = document.getElementById('try-slab-length-line')!;
+  const widthLine = document.getElementById('try-slab-width-line')!;
+  const lengthLabel = document.getElementById('try-slab-length-label')!;
+  const widthLabel = document.getElementById('try-slab-width-label')!;
+  const dimension = document.getElementById('try-slab-dimension')!;
+  const thicknessLabel = document.getElementById('try-slab-thickness-label')!;
+  const link = document.querySelector<HTMLAnchorElement>('#try-volume-link')!;
+  const format = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 4 });
+
+  function update() {
+    const centimeters = thickness.valueAsNumber;
+    const label = `${centimeters} см`;
+    thicknessValue.textContent = label;
+    thicknessLabel.textContent = label;
+    thickness.setAttribute('aria-valuetext', label);
+    const l = lengthRange.valueAsNumber;
+    const w = widthRange.valueAsNumber;
+    lengthValue.textContent = format.format(l) + ' м';
+    widthValue.textContent = format.format(w) + ' м';
+    lengthRange.setAttribute('aria-valuetext', lengthValue.textContent);
+    widthRange.setAttribute('aria-valuetext', widthValue.textContent);
+    const cubicMeters = l * w * centimeters / 100;
+    const delta = l * w * (centimeters - 25) / 100;
+    volume.textContent = format.format(cubicMeters) + ' м³';
+    difference.textContent = delta === 0 ? 'Исходная толщина — 25 см' :
+      (delta > 0 ? '+' : '−') + format.format(Math.abs(delta)) + ' м³ к объёму при толщине 25 см';
+    const longest = Math.max(l, w);
+    const span = 182 * Math.max(.32, l / longest);
+    const depth = Math.max(.24, w / longest);
+    const offsetX = 93 * depth;
+    const left = (360 - span - offsetX) / 2;
+    const right = left + span;
+    const backRight = right + offsetX;
+    const backLeft = left + offsetX;
+    const frontY = 108;
+    const backY = frontY - 67.5 * depth;
+    const height = 8 + centimeters * .6;
+    front.setAttribute('d', `M${left} ${frontY}H${right}v${height}H${left}Z`);
+    side.setAttribute('d', `M${right} ${frontY}L${backRight} ${backY}v${height}L${right} ${frontY + height}Z`);
+    top.setAttribute('d', `M${left} ${frontY}L${backLeft} ${backY}H${backRight}L${right} ${frontY}Z`);
+    lengthLine.setAttribute('d', `M${backLeft} ${backY - 18}H${backRight}m-${span}-5v10m${span}-10v10`);
+    lengthLabel.setAttribute('x', String((backLeft + backRight) / 2));
+    lengthLabel.setAttribute('y', String(backY - 26));
+    lengthLabel.textContent = lengthValue.textContent;
+    widthLine.setAttribute('d', `M${left - 15} ${frontY - 6}l${offsetX} ${backY - frontY}m-3-4 6 8M${left - 18} ${frontY - 10}l6 8`);
+    const widthX = left + offsetX / 2 - 20;
+    const widthY = (frontY + backY) / 2 - 14;
+    widthLabel.setAttribute('x', String(widthX));
+    widthLabel.setAttribute('y', String(widthY));
+    widthLabel.setAttribute('transform', `rotate(-36 ${widthX} ${widthY})`);
+    widthLabel.textContent = widthValue.textContent;
+    dimension.setAttribute('d', `M${backRight + 6} ${backY}h14m-7 0v${height}m-7 0h14`);
+    const thicknessX = backRight + 37;
+    const thicknessY = backY + height / 2;
+    thicknessLabel.setAttribute('x', String(thicknessX));
+    thicknessLabel.setAttribute('y', String(thicknessY));
+    thicknessLabel.setAttribute('transform', `rotate(-90 ${thicknessX} ${thicknessY})`);
+    const query = new URLSearchParams({
+      demoSlabLength: String(l),
+      demoSlabWidth: String(w),
+      demoSlabThickness: thickness.value,
+    });
+    link.href = `/volumes/?${query}#bridge-volumes`;
+  }
+
+  for (const range of [lengthRange, widthRange, thickness]) range.addEventListener('input', update);
+  update();
+</script>
+<style>
+  .try-volume {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: center;
+    margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 1rem;
+  }
+  .try-volume h2 { margin-bottom: .6rem; }
+  .try-volume p { color: var(--muted); }
+  .slab-size { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .slab-size > div { display: grid; gap: .35rem; min-width: 0; }
+  .slab-size label { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: .35rem; }
+  label[for="try-thickness"] { display: flex; justify-content: space-between; gap: .5rem; margin-top: 1.25rem; }
+  .try-volume input[type="range"] { display: block; margin: 0; min-height: 2rem; padding: 0; accent-color: var(--blue); cursor: pointer; }
+  .range-scale { display: flex; justify-content: space-between; margin-bottom: 1rem; color: var(--muted); font-size: .9rem; }
+  .try-result { min-width: 0; padding: .75rem 1rem 1rem; background: var(--background); border-radius: .75rem; }
+  .try-result svg { display: block; width: 100%; max-height: 160px; }
+  .try-result text { fill: var(--ink); text-anchor: middle; font-weight: 700; }
+  .try-result p { margin: 0; }
+  .try-result output { display: block; color: var(--blue); font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; margin: .15rem 0 .4rem; }
+  @media (max-width: 480px) {
+    .try-volume input[type="range"] { min-height: 44px; }
+    .try-result { padding-inline: .75rem; }
+    .try-result text { font-size: 20px; }
+  }
+  @media (min-width: 760px) {
+    .try-volume { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
+  }
+</style>

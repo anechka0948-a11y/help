@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Обратная связь · Помощник инженера" description="Отправьте сообщение команде «Помощника инженера».">
+  <div class="intro">
+    <h1>Обратная связь</h1>
+  </div>
+  <form class="workbench fields" id="feedback-form">
+    <label>Тема<input name="subject" required maxlength="120" /></label>
+    <label>Email для ответа (необязательно)<input name="email" type="email" autocomplete="email" maxlength="254" /></label>
+    <label class="feedback-message">Сообщение<textarea name="message" rows="6" required maxlength="4000"></textarea></label>
+    <div class="feedback-consent">
+      <label><input type="checkbox" name="consent" value="2026-12-11-draft" required /> Даю согласие на обработку персональных данных для ответа на обращение.</label>
+      <a href="/feedback-consent/">Текст согласия</a> · <a href="/privacy/">Политика обработки персональных данных</a>
+    </div>
+    <div class="feedback-submit"><button type="submit">Отправить сообщение</button></div>
+    <p id="feedback-status" role="status"></p>
+  </form>
+  <script is:inline src="/engineering/feedback.js" defer></script>
+</Layout>
+
+<style>
+  .feedback-message, .feedback-consent, .feedback-submit, #feedback-status { grid-column: 1 / -1; }
+  .feedback-consent label { display: flex; align-items: baseline; gap: .55rem; }
+  .feedback-consent input { flex: 0 0 auto; width: auto; accent-color: var(--blue); }
+  #feedback-status { margin: 0; }
+  #feedback-status:empty { display: none; }
+</style>

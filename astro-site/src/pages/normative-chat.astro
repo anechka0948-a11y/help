@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+const description = 'Задайте вопрос о проектировании, строительстве или вводе объекта в эксплуатацию. Чат подберёт ответ со ссылками на российские нормативы.';
+---
+<Layout title="Нормативный чат · Помощник инженера" description={description}>
+  <div class="intro">
+    <a href="/">← Главная</a>
+    <h1>Нормативный чат</h1>
+    <p class="lead">{description}</p>
+  </div>
+<article class="workbench chat-card">
+<form id="construction-chat-form" class="chat-form">
+<label for="construction-question">Ваш вопрос</label>
+<textarea id="construction-question" rows="2" required maxlength="700" placeholder="Например, какой СП применять для наружной канализации?"></textarea>
+<div class="actions"><button type="submit" class="primary">Задать вопрос</button><button type="button" id="construction-clear" class="secondary" disabled>Очистить чат</button></div>
+<p id="construction-status" role="status"></p>
+</form>
+<div id="construction-messages" class="chat-messages" role="log" aria-label="Диалог и источники" aria-live="polite"></div>
+<div class="chat-examples" role="group" aria-label="Примеры вопросов">
+<button type="button">Требования к проектной документации?</button>
+<button type="button">Что входит в ППР?</button>
+<button type="button">Когда нужно крепление котлована?</button>
+<button type="button">Как контролировать уплотнение грунта?</button>
+<button type="button">По какому ГОСТ оформлять чертежи?</button>
+</div>
+<details class="chat-topic-examples">
+<summary>Примеры по проектированию</summary>
+<div class="chat-examples" role="group" aria-label="Вопросы по проектированию">
+<button type="button">Как оформить проектную документацию по СПДС?</button>
+<button type="button">Чем проектная документация отличается от рабочей?</button>
+<button type="button">Какие исходные данные нужны для проектирования?</button>
+<button type="button">Как определить снеговую и ветровую нагрузки?</button>
+<button type="button">Когда нужна экспертиза проектной документации?</button>
+</div>
+</details>
+<details class="chat-topic-examples">
+<summary>Вопросы по строительным работам и вводу объекта</summary>
+<label for="construction-work-picker">Готовый вопрос по теме</label>
+<select id="construction-work-picker"><option value="">Выберите вопрос</option></select>
+<div class="actions"><button type="button" id="construction-work-ask" class="secondary" disabled>Задать выбранный вопрос</button></div>
+</details>
+<p class="muted chat-meta">Подборка дополнена 6 декабря 2026 г. Для применения на объекте сверяйте редакцию документа и дату действия требований по ссылке.</p>
+</article>
+  <script is:inline src="/engineering/construction-chat.js" defer></script>
+</Layout>
+<style is:global>
+  .chat-card { display: grid; gap: .9rem; }
+  .chat-card .actions { margin-top: .75rem; }
+  .chat-card button.secondary, .chat-examples button {
+    background: #f8fbf8;
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .chat-card button.secondary:hover, .chat-examples button:hover {
+    background: #e4f0e7;
+    border-color: var(--blue);
+  }
+  .chat-card button:disabled { opacity: .55; cursor: default; }
+  .chat-card [role="status"]:empty, .chat-messages:empty { display: none; }
+  .chat-card [role="status"], .chat-meta { margin: 0; color: var(--muted); }
+  .chat-examples { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chat-examples button { font-size: .88rem; text-align: left; padding: .5rem .7rem; }
+  .chat-topic-examples summary { cursor: pointer; font-weight: 700; }
+  .chat-topic-examples > :not(summary) { margin-top: .55rem; }
+  .chat-messages { display: grid; gap: .65rem; max-height: min(57vh, 37rem); overflow: auto; overscroll-behavior: contain; }
+  .chat-message { min-width: 0; background: #e4f0e7; border-radius: .65rem; padding: .8rem 1rem; overflow-wrap: anywhere; }
+  .chat-message-user { justify-self: end; max-width: 90%; border: 1px solid var(--line); background: #f8fbf8; }
+  .chat-message p { margin: 0 0 .45rem; }
+  .chat-message p:last-child { margin-bottom: 0; }
+  .chat-answer-title { color: var(--blue); font-weight: 800; }
+  .chat-source-list { margin: .55rem 0 0; padding-left: 1.2rem; }
+  .chat-source-list li + li { margin-top: .35rem; }
+  .chat-tool-link { display: inline-block; margin-top: .65rem; }
+  .chat-meta { font-size: .9rem; }
+</style>

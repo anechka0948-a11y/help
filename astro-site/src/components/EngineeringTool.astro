@@ -1,0 +1,81 @@
+---
+import { readFileSync } from 'node:fs';
+
+const { page } = Astro.props;
+const source = readFileSync('public/engineering/index.html', 'utf8');
+const sourceStyles = readFileSync('public/engineering/style.css', 'utf8');
+const markup = source.match(/<main>\s*([\s\S]*?)<\/main>/)?.[1];
+if (!markup) throw new Error('Engineering tools markup is missing');
+
+const panels = { volumes: 'calculations', ppr: 'ppr', schemes: 'drawing', excel: 'text-table', compare: 'comparison' };
+const active = panels[page];
+const earthwork = markup.match(/<section id="earthwork-grid" hidden>[\s\S]*?<\/section>/)?.[0];
+if (!earthwork) throw new Error("Earthwork panel is missing");
+const widgets = markup
+  .replace(earthwork, "")
+  .replace(/<\/div>\s*(<section id="bridge-volumes")/, (_, bridge) => earthwork + "</div>" + bridge)
+  .replace('<a href="#calculation-report">Ведомость Excel</a>', '<a href="#earthwork-grid">Земляной баланс</a>')
+  .replace('<section id="home">', '<section id="home" hidden inert>')
+  .replace(/<img class="hero-media"[^>]+>/, '')
+  .replace(/<h1>Калькулятор<\/h1>\s*<p>[^<]+<\/p>/, '')
+  .replace(/<div class="intro"><h1>(Создать ППР|Начертить схему|Преобразование текста в Excel|Сравнение ведомостей)<\/h1><p>[^<]*<\/p><\/div>/g, '')
+  .replace(/<h1>/g, '<h2>').replace(/<\/h1>/g, '</h2>')
+  .replace(`id="${active}" hidden`, `id="${active}"`);
+const styles = sourceStyles.slice(sourceStyles.indexOf('.intro {'), sourceStyles.indexOf('@media print'));
+const toolNavigation = [
+  ['calculator', 'Геометрия и строительные работы'],
+  ['networks', 'Инженерные сети'],
+  ['bridge-volumes', 'Мосты'],
+];
+---
+<div class="engineering-tool" data-engineering-page={page} data-default-panel={active}>
+  {page === 'volumes' && (
+    <nav class="tool-categories" aria-label="Группы расчётов">
+      {toolNavigation.map(([hash, label]) => <a href={'#' + hash}>{label}</a>)}
+    </nav>
+  )}
+  <Fragment set:html={widgets} />
+  <pre id="print-copy"></pre>
+</div>
+<style is:inline set:html={`@scope (.engineering-tool) { ${styles} }`}></style>
+<script is:inline src="/engineering/app.js" defer></script>
+<script is:inline src="/engineering/tools.js" defer></script>
+<script is:inline src="/engineering/networks.js" defer></script>
+<style is:global>
+  .engineering-tool {
+    --sub: var(--muted);
+    --brand: var(--blue);
+    --brand-dark: #204e38;
+    --wash: #e4f0e7;
+    --danger: #942820;
+    --radius: 1rem;
+  }
+  .engineering-tool .card { box-shadow: none; }
+  .engineering-tool .calculations-header { margin-bottom: 1.25rem; }
+  .engineering-tool label { overflow-wrap: anywhere; }
+  .engineering-tool textarea { min-width: 0; }
+  .engineering-tool button:not(.primary) {
+    background: #f8fbf8;
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .engineering-tool button:not(.primary):hover,
+  .engineering-tool button.active,
+  .engineering-tool button[aria-pressed="true"] { border-color: var(--blue); background: var(--wash); color: var(--brand-dark); }
+  .engineering-tool button:disabled { opacity: .56; cursor: default; }
+  .engineering-tool input[type="checkbox"], .engineering-tool input[type="radio"] { width: auto; accent-color: var(--blue); }
+  .engineering-tool .check input { display: inline-block; }
+  .engineering-tool .tool-categories { margin: 0 0 1.25rem; gap: .55rem; }
+  .engineering-tool .tool-categories a { padding: .5rem .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; }
+  .engineering-tool .tool-categories a[aria-current] { border-color: var(--blue); background: var(--wash); text-decoration: none; }
+  .engineering-tool .table-wrap { min-width: 0; overflow-x: auto; }
+  .engineering-tool .formula, .engineering-tool output { white-space: pre-line; overflow-wrap: anywhere; }
+  @media print {
+    body:has(.engineering-tool) > header,
+    body:has(.engineering-tool) > footer,
+    body:has(.engineering-tool) > main > :not(.engineering-tool),
+    .engineering-tool > :not(#print-copy) { display: none; }
+    body:has(.engineering-tool) { background: white; }
+    .engineering-tool #print-copy { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font: 11pt/1.5 Georgia, serif; color: black; }
+  }
+</style>
